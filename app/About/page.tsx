@@ -1,145 +1,437 @@
 "use client";
 
-import React from 'react';
-import Link from 'next/link';
+import React from "react";
+import Link from "next/link";
 
 const PRODUCTS = [
   {
-    id: 'prod-1',
-    name: 'Core Engine SDK',
-    description: 'A lightning-fast, lightweight state management tool designed for modern framework lifecycles.',
-    tag: 'Developer Tool',
-    status: 'Available',
+    id: "prod-1",
+    name: "Core Engine SDK",
+    description:
+      "A lightning-fast, lightweight state management tool designed for modern framework lifecycles.",
+    tag: "Developer Tool",
+    status: "Available",
   },
   {
-    id: 'prod-2',
-    name: 'Clarity Analytics',
-    description: 'Privacy-focused user behavior analytics that load in under 10ms without tracking cookies.',
-    tag: 'SaaS Platform',
-    status: 'Available',
+    id: "prod-2",
+    name: "Clarity Analytics",
+    description:
+      "Privacy-focused user behavior analytics that load in under 10ms without tracking cookies.",
+    tag: "SaaS Platform",
+    status: "Available",
   },
   {
-    id: 'prod-3',
-    name: 'Pulse Automations',
-    description: 'Design zero-latency custom workflows between backend services with visual mapping logic.',
-    tag: 'Infrastructure',
-    status: 'Beta',
+    id: "prod-3",
+    name: "Pulse Automations",
+    description:
+      "Design zero-latency custom workflows between backend services with visual mapping logic.",
+    tag: "Infrastructure",
+    status: "Beta",
   },
 ];
 
 export default function AboutPage() {
   return (
-    <div style={{ 
-      minHeight: '100vh', 
-      backgroundColor: '#0a0a0a', 
-      color: '#ededed', 
-      fontFamily: 'system-ui, -apple-system, sans-serif',
-      padding: '60px 20px',
-      lineHeight: '1.6'
-    }}>
-      <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+    <div
+      style={{
+        minHeight: "100vh",
+        backgroundColor: "#0a0a0a",
+        color: "#ededed",
+        fontFamily: "system-ui, -apple-system, sans-serif",
+        padding: "60px 20px",
+        lineHeight: "1.6",
+      }}
+    >
+      <div style={{ maxWidth: "800px", margin: "0 auto" }}>
         
-        {/* Header Section */}
-        <header style={{ textAlign: 'center', marginBottom: '50px' }}>
-          <h1 style={{ fontSize: '2.8rem', color: '#fff', fontWeight: '800', letterSpacing: '-0.025em', marginBottom: '12px' }}>
-            Our Story & Mission
-          </h1>
-          <p style={{ fontSize: '1.25rem', color: '#a0a0a0', maxWidth: '600px', margin: '0 auto' }}>
-            We design and build intentional digital tools that replace complexity with absolute clarity.
-          </p>
+        {/* HEADER */}
+        <header
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "60px",
+            flexWrap: "wrap",
+            gap: "20px",
+          }}
+        >
+          {/* LOGO */}
+          <Link href="/" style={{ textDecoration: "none" }}>
+            <h1
+              style={{
+                margin: 0,
+                fontSize: "1.8rem",
+                fontWeight: "800",
+                color: "#ffffff",
+              }}
+            >
+              RadicalNow
+            </h1>
+          </Link>
+
+          {/* NAVIGATION */}
+          <nav
+            style={{
+              display: "flex",
+              gap: "24px",
+              flexWrap: "wrap",
+            }}
+          >
+            <Link
+              href="/work"
+              style={{
+                color: "#a0a0a0",
+                textDecoration: "none",
+              }}
+            >
+              WORK
+            </Link>
+
+            <Link
+              href="/capabilities"
+              style={{
+                color: "#a0a0a0",
+                textDecoration: "none",
+              }}
+            >
+              CAPABILITIES
+            </Link>
+
+            <Link
+              href="/ai-solutions"
+              style={{
+                color: "#a0a0a0",
+                textDecoration: "none",
+              }}
+            >
+              AI SOLUTIONS
+            </Link>
+
+            <Link
+              href="/insights"
+              style={{
+                color: "#a0a0a0",
+                textDecoration: "none",
+              }}
+            >
+              INSIGHTS
+            </Link>
+
+            {/* ABOUT FIXED */}
+            <Link
+              href="/About"
+              style={{
+                color: "#ffffff",
+                textDecoration: "none",
+                fontWeight: "600",
+              }}
+            >
+              ABOUT
+            </Link>
+          </nav>
         </header>
 
-        <hr style={{ border: '0', borderTop: '1px solid #222', margin: '40px 0' }} />
+        {/* HERO */}
+        <section style={{ marginBottom: "70px" }}>
+          <h2
+            style={{
+              fontSize: "3rem",
+              color: "#fff",
+              fontWeight: "800",
+              lineHeight: "1.1",
+              marginBottom: "20px",
+            }}
+          >
+            Our Story & Mission
+          </h2>
 
-        {/* Who We Are Section */}
-        <section style={{ marginBottom: '50px' }}>
-          <h2 style={{ fontSize: '1.8rem', color: '#fff', fontWeight: '700', marginBottom: '16px' }}>Who We Are</h2>
-          <p style={{ fontSize: '1.05rem', color: '#a0a0a0', marginBottom: '16px' }}>
-            We are a tight-knit team of developers, designers, and creative problem solvers working remotely across the globe. Frustrated by bloated software, endless distraction, and counter-intuitive digital ecosystems, we set out to build something better.
+          <p
+            style={{
+              fontSize: "1.2rem",
+              color: "#a0a0a0",
+              maxWidth: "700px",
+            }}
+          >
+            We design and build intentional digital tools that replace
+            complexity with clarity, speed, and meaningful experiences.
           </p>
         </section>
 
-        {/* Our Mission Section */}
-        <section style={{ marginBottom: '50px' }}>
-          <h2 style={{ fontSize: '1.8rem', color: '#fff', fontWeight: '700', marginBottom: '16px' }}>Our Mission</h2>
-          <blockquote style={{ margin: '0', padding: '20px', backgroundColor: '#001a3a', borderLeft: '4px solid #0070f3', borderRadius: '0 8px 8px 0', fontStyle: 'italic', color: '#6baaff', fontSize: '1.1rem' }}>
-            "To eliminate digital friction and build intuitive, lightning-fast tools that empower teams and individuals to focus entirely on their best work."
+        <hr
+          style={{
+            border: "0",
+            borderTop: "1px solid #222",
+            margin: "40px 0",
+          }}
+        />
+
+        {/* WHO WE ARE */}
+        <section style={{ marginBottom: "60px" }}>
+          <h3
+            style={{
+              fontSize: "1.8rem",
+              color: "#fff",
+              fontWeight: "700",
+              marginBottom: "16px",
+            }}
+          >
+            Who We Are
+          </h3>
+
+          <p
+            style={{
+              fontSize: "1.05rem",
+              color: "#a0a0a0",
+            }}
+          >
+            We are a team of developers, designers, and product thinkers
+            focused on building high-performance digital experiences.
+          </p>
+        </section>
+
+        {/* MISSION */}
+        <section style={{ marginBottom: "60px" }}>
+          <h3
+            style={{
+              fontSize: "1.8rem",
+              color: "#fff",
+              fontWeight: "700",
+              marginBottom: "20px",
+            }}
+          >
+            Our Mission
+          </h3>
+
+          <blockquote
+            style={{
+              margin: 0,
+              padding: "24px",
+              backgroundColor: "#111827",
+              borderLeft: "4px solid #2563EB",
+              borderRadius: "0 10px 10px 0",
+              color: "#93c5fd",
+              fontSize: "1.1rem",
+              fontStyle: "italic",
+            }}
+          >
+            "To eliminate digital friction and build intuitive, lightning-fast
+            tools that help teams focus on meaningful work."
           </blockquote>
         </section>
 
-        {/* Core Values Section */}
-        <section style={{ marginBottom: '60px' }}>
-          <h2 style={{ fontSize: '1.8rem', color: '#fff', fontWeight: '700', marginBottom: '24px' }}>What We Stand For</h2>
-          
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '24px' }}>
-            <div style={{ padding: '24px', background: '#141414', borderRadius: '12px', border: '1px solid #222' }}>
-              <div style={{ fontSize: '1.5rem', marginBottom: '12px' }}>⚡</div>
-              <h3 style={{ margin: '0 0 8px 0', color: '#fff', fontSize: '1.2rem', fontWeight: '600' }}>Performance First</h3>
-              <p style={{ margin: 0, fontSize: '0.95rem', color: '#a0a0a0' }}>We obsess over speed, lightweight bundles, and clean architecture so your experience is instantaneous.</p>
+        {/* VALUES */}
+        <section style={{ marginBottom: "70px" }}>
+          <h3
+            style={{
+              fontSize: "1.8rem",
+              color: "#fff",
+              fontWeight: "700",
+              marginBottom: "24px",
+            }}
+          >
+            What We Stand For
+          </h3>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+              gap: "24px",
+            }}
+          >
+            <div
+              style={{
+                padding: "24px",
+                background: "#141414",
+                borderRadius: "12px",
+                border: "1px solid #222",
+              }}
+            >
+              <div style={{ fontSize: "1.5rem", marginBottom: "12px" }}>
+                ⚡
+              </div>
+
+              <h4
+                style={{
+                  margin: "0 0 8px 0",
+                  color: "#fff",
+                }}
+              >
+                Performance First
+              </h4>
+
+              <p style={{ margin: 0, color: "#a0a0a0" }}>
+                Fast experiences, optimized systems, and lightweight products.
+              </p>
             </div>
-            
-            <div style={{ padding: '24px', background: '#141414', borderRadius: '12px', border: '1px solid #222' }}>
-              <div style={{ fontSize: '1.5rem', marginBottom: '12px' }}>🎯</div>
-              <h3 style={{ margin: '0 0 8px 0', color: '#fff', fontSize: '1.2rem', fontWeight: '600' }}>Intentional Design</h3>
-              <p style={{ margin: 0, fontSize: '0.95rem', color: '#a0a0a0' }}>No dark patterns, no unnecessary clicks. Every feature we build serves a clear, practical purpose.</p>
+
+            <div
+              style={{
+                padding: "24px",
+                background: "#141414",
+                borderRadius: "12px",
+                border: "1px solid #222",
+              }}
+            >
+              <div style={{ fontSize: "1.5rem", marginBottom: "12px" }}>
+                🎯
+              </div>
+
+              <h4
+                style={{
+                  margin: "0 0 8px 0",
+                  color: "#fff",
+                }}
+              >
+                Intentional Design
+              </h4>
+
+              <p style={{ margin: 0, color: "#a0a0a0" }}>
+                Every interaction exists for a reason and delivers value.
+              </p>
             </div>
-            
-            <div style={{ padding: '24px', background: '#141414', borderRadius: '12px', border: '1px solid #222' }}>
-              <div style={{ fontSize: '1.5rem', marginBottom: '12px' }}>🤝</div>
-              <h3 style={{ margin: '0 0 8px 0', color: '#fff', fontSize: '1.2rem', fontWeight: '600' }}>Radical Trust</h3>
-              <p style={{ margin: 0, fontSize: '0.95rem', color: '#a0a0a0' }}>We respect your privacy, your data, and your intelligence. We keep our infrastructure fully transparent.</p>
+
+            <div
+              style={{
+                padding: "24px",
+                background: "#141414",
+                borderRadius: "12px",
+                border: "1px solid #222",
+              }}
+            >
+              <div style={{ fontSize: "1.5rem", marginBottom: "12px" }}>
+                🤝
+              </div>
+
+              <h4
+                style={{
+                  margin: "0 0 8px 0",
+                  color: "#fff",
+                }}
+              >
+                Radical Trust
+              </h4>
+
+              <p style={{ margin: 0, color: "#a0a0a0" }}>
+                Transparent systems and honest work.
+              </p>
             </div>
           </div>
         </section>
 
-        <hr style={{ border: '0', borderTop: '1px solid #222', margin: '40px 0' }} />
+        {/* PRODUCTS */}
+        <section style={{ marginBottom: "70px" }}>
+          <h3
+            style={{
+              fontSize: "1.8rem",
+              color: "#fff",
+              fontWeight: "700",
+              marginBottom: "12px",
+            }}
+          >
+            Explore Our Products
+          </h3>
 
-        {/* Explore Products Section */}
-        <section id="products" style={{ marginBottom: '60px', scrollMarginTop: '40px' }}>
-          <h2 style={{ fontSize: '1.8rem', color: '#fff', fontWeight: '700', marginBottom: '8px' }}>Explore Our Products</h2>
-          <p style={{ color: '#a0a0a0', marginBottom: '24px' }}>Purpose-built utility toolkits designed to work seamlessly together.</p>
-          
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "20px",
+            }}
+          >
             {PRODUCTS.map((product) => (
-              <div key={product.id} style={{ padding: '24px', border: '1px solid #222', borderRadius: '12px', display: 'flex', flexDirection: 'column', gap: '12px', backgroundColor: '#141414' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
-                  <h3 style={{ margin: 0, fontSize: '1.3rem', fontWeight: '700', color: '#fff' }}>{product.name}</h3>
-                  
-                  <div style={{ display: 'flex', gap: '8px' }}>
-                    <span style={{ fontSize: '0.75rem', fontWeight: '600', padding: '4px 10px', borderRadius: '20px', background: '#262626', color: '#a0a0a0' }}>
+              <div
+                key={product.id}
+                style={{
+                  padding: "24px",
+                  border: "1px solid #222",
+                  borderRadius: "12px",
+                  backgroundColor: "#141414",
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    flexWrap: "wrap",
+                    gap: "10px",
+                    marginBottom: "14px",
+                  }}
+                >
+                  <h4
+                    style={{
+                      margin: 0,
+                      fontSize: "1.2rem",
+                      color: "#fff",
+                    }}
+                  >
+                    {product.name}
+                  </h4>
+
+                  <div style={{ display: "flex", gap: "8px" }}>
+                    <span
+                      style={{
+                        fontSize: "0.75rem",
+                        padding: "4px 10px",
+                        borderRadius: "999px",
+                        background: "#262626",
+                        color: "#a0a0a0",
+                      }}
+                    >
                       {product.tag}
                     </span>
-                    <span style={{ 
-                      fontSize: '0.75rem', 
-                      fontWeight: '600', 
-                      padding: '4px 10px', 
-                      borderRadius: '20px', 
-                      background: product.status === 'Beta' ? '#332b00' : '#0c2411', 
-                      color: product.status === 'Beta' ? '#ffdd33' : '#4ade80' 
-                    }}>
+
+                    <span
+                      style={{
+                        fontSize: "0.75rem",
+                        padding: "4px 10px",
+                        borderRadius: "999px",
+                        background:
+                          product.status === "Beta"
+                            ? "#332b00"
+                            : "#0c2411",
+                        color:
+                          product.status === "Beta"
+                            ? "#ffdd33"
+                            : "#4ade80",
+                      }}
+                    >
                       {product.status}
                     </span>
                   </div>
                 </div>
-                
-                <p style={{ margin: 0, color: '#a0a0a0', fontSize: '1rem' }}>{product.description}</p>
+
+                <p style={{ margin: 0, color: "#a0a0a0" }}>
+                  {product.description}
+                </p>
               </div>
             ))}
           </div>
         </section>
 
-        <hr style={{ border: '0', borderTop: '1px solid #222', margin: '40px 0' }} />
-
-        {/* Call to Action Footer */}
-        <footer style={{ textAlign: 'center', marginTop: '40px', display: 'flex', gap: '15px', justifyContent: 'center' }}>
-          <Link href="/" style={{ padding: '12px 28px', background: '#fff', color: '#000', textDecoration: 'none', borderRadius: '8px', fontWeight: '600' }}>
+        {/* FOOTER */}
+        <footer
+          style={{
+            textAlign: "center",
+            marginTop: "50px",
+          }}
+        >
+          <Link
+            href="/"
+            style={{
+              padding: "12px 28px",
+              background: "#fff",
+              color: "#000",
+              textDecoration: "none",
+              borderRadius: "8px",
+              fontWeight: "600",
+              display: "inline-block",
+            }}
+          >
             Back to Home
           </Link>
-          <Link href="/about" style={{ padding: '12px 28px', background: '#222', color: '#fff', textDecoration: 'none', borderRadius: '8px', fontWeight: '600', border: '1px solid #333' }}>
-            About Page
-          </Link>
         </footer>
-
       </div>
     </div>
   );
