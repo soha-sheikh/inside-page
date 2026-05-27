@@ -6,15 +6,16 @@ export default function Success() {
   return (
     <SectionWrapper
       id="success-metrics"
-      className="bg-[#EBEBEB] text-black pt-24 pb-32 w-full flex flex-col items-center select-none"
+      // Updated background to white
+      className="bg-[#FFFFFF] text-black pt-24 pb-32 w-full flex flex-col items-center select-none"
     >
-      {/* Main Grid Wrapper matching layout constraints */}
-      <div className="w-full max-w-[1400px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start bg-[#EBEBEB]">
+      {/* Main Grid Wrapper with updated white background */}
+      <div className="w-full max-w-[1400px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start bg-[#FFFFFF]">
         
-        {/* LEFT COLUMN: Section Title Alignment perfectly balanced with the baseline of the right column text */}
-        <div className="lg:col-span-4 flex justify-center lg:justify-start lg:pt-2 bg-[#EBEBEB]">
+        {/* LEFT COLUMN */}
+        <div className="lg:col-span-4 flex justify-center lg:justify-start lg:pt-2 bg-[#FFFFFF]">
           <div className="flex items-center gap-3">
-            <span className="font-['Onest'] font-bold text-[24px] text-black tracking-tight uppercase whitespace-nowrap flex items-center gap-3">
+            <span className="font-['Onest'] font-bold text-[24px] text-black tracking-tight whitespace-nowrap flex items-center gap-3">
               <img 
                 src="/image copy 6.png" 
                 alt="Success Section Icon" 
@@ -26,7 +27,7 @@ export default function Success() {
         </div>
 
         {/* RIGHT COLUMN Content Stack */}
-        <div className="lg:col-span-8 flex flex-col w-full max-w-[869px] mx-auto lg:mx-0 bg-[#EBEBEB]">
+        <div className="lg:col-span-8 flex flex-col w-full max-w-[869px] mx-auto lg:mx-0 bg-[#FFFFFF]">
           
           {/* Main Statement Frame */}
           <div className="w-full max-w-[843px] mb-4">
@@ -42,11 +43,10 @@ export default function Success() {
             </p>
           </div>
 
-          {/* STAGGERED METRIC ROW: Top-baseline layout configuration */}
-          <div className="flex flex-col md:flex-row gap-[22px] items-start w-full bg-[#EBEBEB]">
+          {/* STAGGERED METRIC ROW */}
+          <div className="flex flex-col md:flex-row gap-[22px] items-start w-full bg-[#FFFFFF]">
             
-            {/* Card 1: Width 422px | Height 325px */}
-            <div className="w-full md:w-[422px] h-[325px] bg-[#0C0C16] text-white p-8 flex flex-col justify-between rounded-[24px] shadow-md transition-all hover:translate-y-[-2px] duration-300 opacity-100">
+            <div className="w-full md:w-[422px] h-[325px] bg-[#0C0C16] text-white p-8 flex flex-col justify-between rounded-[24px] shadow-md transition-all hover:translate-y-[-2px] duration-300">
               <div>
                 <h3 className="font-['Onest'] font-bold text-[48px] md:text-[54px] lg:text-[64px] tracking-tight leading-none mb-4">
                   12+
@@ -57,7 +57,6 @@ export default function Success() {
               </div>
             </div>
 
-            {/* Card 2: Width 422px | Height 442px */}
             <div className="w-full md:w-[422px] h-[442px] bg-[#0C0C16] text-white p-8 flex flex-col justify-between rounded-[24px] shadow-xl ring-4 ring-black/5 transition-all hover:translate-y-[-2px] duration-300">
               <div>
                 <h3 className="font-['Onest'] font-bold text-[48px] md:text-[54px] lg:text-[64px] tracking-tight leading-none mb-4">
@@ -69,7 +68,6 @@ export default function Success() {
               </div>
             </div>
 
-            {/* Card 3: Width 422px | Height 368px */}
             <div className="w-full md:w-[422px] h-[368px] bg-[#0C0C16] text-white p-8 flex flex-col justify-between rounded-[24px] shadow-md transition-all hover:translate-y-[-2px] duration-300">
               <div>
                 <h3 className="font-['Onest'] font-bold text-[48px] md:text-[54px] lg:text-[64px] tracking-tight leading-none mb-4">
