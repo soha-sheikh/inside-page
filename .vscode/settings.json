@@ -1,0 +1,6 @@
+{
+  "go.goroot": "/Users/apple/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.25.0.darwin-amd64",
+  "go.toolsEnvVars": {
+    "GOROOT": "/Users/apple/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.25.0.darwin-amd64"
+  }
+}

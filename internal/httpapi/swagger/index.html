@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{.PageTitle}}</title>
+  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui.css" crossorigin="anonymous" />
+  <style>
+    body { margin: 0; }
+    #ipd-toolbar {
+      font-family: system-ui, sans-serif;
+      padding: 10px 16px;
+      background: #1e293b;
+      color: #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    #ipd-toolbar label { font-weight: 600; }
+    #ipd-toolbar select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      min-width: 220px;
+    }
+    #ipd-timing {
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+      color: #94a3b8;
+      font-size: 13px;
+    }
+    #ipd-note { font-size: 12px; color: #64748b; max-width: 720px; }
+  </style>
+</head>
+<body>
+  <div id="ipd-toolbar">
+    <span style="font-weight:700;color:#38bdf8;">{{.Title}}</span>
+    <label for="envSelect">Environment</label>
+    <select id="envSelect" aria-label="API environment"></select>
+    <span id="ipd-note">Try it out uses the selected base URL (pick <b>Current host</b> when Swagger is opened on Kong :8000). Add optional headers (e.g. <code>X-Tenant-Slug</code>) in each operation.</span>
+    <span id="ipd-timing"></span>
+  </div>
+  <div id="swagger-ui"></div>
+  <script src="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui-bundle.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui-standalone-preset.js" crossorigin="anonymous"></script>
+  <script>
+    const SERVER_OPTIONS = {{.ServersJSON}};
+    const sel = document.getElementById('envSelect');
+    SERVER_OPTIONS.forEach((o) => {
+      const opt = document.createElement('option');
+      opt.value = o.url.replace(/\/$/, '');
+      opt.textContent = o.name + ' — ' + o.url;
+      sel.appendChild(opt);
+    });
+    sel.selectedIndex = 0;
+
+    function timingFromResponse(res) {
+      const h = res.headers.get('x-response-time') || res.headers.get('X-Response-Time');
+      const st = res.headers.get('server-timing') || res.headers.get('Server-Timing');
+      const parts = [];
+      if (h) parts.push(h);
+      if (st) parts.push(st);
+      document.getElementById('ipd-timing').textContent = parts.length ? ('Response: ' + parts.join(' · ')) : '';
+    }
+
+    function bootSwagger() {
+      const selectedBase = String(sel.value || '').replace(/\/$/, '');
+      document.getElementById('swagger-ui').innerHTML = '';
+      const specUrl = window.location.origin + '/swagger/doc.json';
+      SwaggerUIBundle({
+        url: specUrl,
+        dom_id: '#swagger-ui',
+        deepLinking: true,
+        presets: [SwaggerUIBundle.presets.apis, SwaggerUIStandalonePreset],
+        layout: 'StandaloneLayout',
+        requestInterceptor: (req) => {
+          const u = String(req.url || '');
+          if (u.includes('/swagger/')) return req;
+          const base = selectedBase;
+          try {
+            if (u.startsWith('http://') || u.startsWith('https://')) {
+              const parsed = new URL(u);
+              req.url = base + parsed.pathname + parsed.search;
+            } else {
+              req.url = base + (u.startsWith('/') ? u : '/' + u);
+            }
+          } catch (e) {
+            req.url = base + (u.startsWith('/') ? u : '/' + u);
+          }
+          return req;
+        },
+        responseInterceptor: (res) => {
+          try { timingFromResponse(res); } catch (e) {}
+          return res;
+        },
+      });
+    }
+
+    sel.addEventListener('change', bootSwagger);
+    bootSwagger();
+  </script>
+</body>
+</html>

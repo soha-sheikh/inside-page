@@ -1,0 +1,199 @@
+services:
+  # Public entrypoint (OSS API gateway). Routes: /v1/auth → auth, /v1/* → platform.
+  # deploy/kong/kong.yml uses pre-function to set Idempotency-Key from X-Request-Id when absent.
+  gateway:
+    image: kong:3.7
+    environment:
+      KONG_DATABASE: "off"
+      KONG_DECLARATIVE_CONFIG: /kong/kong.yml
+      KONG_PROXY_ACCESS_LOG: /dev/stdout
+      KONG_ADMIN_ACCESS_LOG: /dev/stdout
+      KONG_PROXY_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_ERROR_LOG: /dev/stderr
+    ports:
+      # Loopback only: use host nginx (or another reverse proxy) on 443 for public HTTPS.
+      # Inter-container traffic still uses service name `gateway:8000` inside the Docker network.
+      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:8001:8001"
+    volumes:
+      - ./deploy/kong/kong.yml:/kong/kong.yml:ro
+    depends_on:
+      api:
+        condition: service_started
+      auth:
+        condition: service_started
+
+  api:
+    build:
+      context: .
+      target: api
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: postgres://ipd:ipd@postgres:5432/ipd?sslmode=disable
+      HTTP_ADDR: :8080
+      # Same value must be used by auth (below). Override from project `.env` with JWT_SIGNING_KEY=...
+      JWT_SIGNING_KEY: ${JWT_SIGNING_KEY:-dev-dev-dev-dev-dev-dev-dev-dev-dev-dev-dev-dev-32}
+      NEW_RELIC_LICENSE_KEY: ${NEW_RELIC_LICENSE_KEY:-}
+      NEW_RELIC_APP_NAME: ${NEW_RELIC_APP_NAME:-}
+      # Gin access log: set 0 for multi-million-req k6 so Docker log UI / json-file are not flooded.
+      HTTP_ACCESS_LOG: ${HTTP_ACCESS_LOG:-1}
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_TOPIC_NOTIFY_DISPATCH: ${KAFKA_TOPIC_NOTIFY_DISPATCH:-ipd.notifications.dispatch}
+      KAFKA_TOPIC_NOTIFY_RETRY: ${KAFKA_TOPIC_NOTIFY_RETRY:-ipd.notifications.retry}
+      KAFKA_TOPIC_NOTIFY_DLQ: ${KAFKA_TOPIC_NOTIFY_DLQ:-ipd.notifications.dlq}
+      KAFKA_TOPIC_PAYMENT_DISPATCH: ${KAFKA_TOPIC_PAYMENT_DISPATCH:-ipd.payments.dispatch}
+      KAFKA_TOPIC_PAYMENT_RETRY: ${KAFKA_TOPIC_PAYMENT_RETRY:-ipd.payments.retry}
+      KAFKA_TOPIC_PAYMENT_DLQ: ${KAFKA_TOPIC_PAYMENT_DLQ:-ipd.payments.dlq}
+      PAYMENT_UPI_PROVIDER: ${PAYMENT_UPI_PROVIDER:-log}
+      PAYMENT_CARD_PROVIDER: ${PAYMENT_CARD_PROVIDER:-log}
+      PAYMENT_CASH_PROVIDER: ${PAYMENT_CASH_PROVIDER:-manual}
+      PAYMENT_POS_PROVIDER: ${PAYMENT_POS_PROVIDER:-manual}
+      REDIS_ADDR: redis:6379
+      RATE_LIMIT_PER_IP_PER_MIN: ${RATE_LIMIT_PER_IP_PER_MIN:-120}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      redis:
+        condition: service_started
+
+  paymentd:
+    build:
+      context: .
+      target: paymentd
+    environment:
+      DATABASE_URL: postgres://ipd:ipd@postgres:5432/ipd?sslmode=disable
+      PAYMENT_CASH_PROVIDER: ${PAYMENT_CASH_PROVIDER:-manual}
+      PAYMENT_UPI_PROVIDER: ${PAYMENT_UPI_PROVIDER:-log}
+      PAYMENT_CARD_PROVIDER: ${PAYMENT_CARD_PROVIDER:-log}
+      PAYMENT_NETBANKING_PROVIDER: ${PAYMENT_NETBANKING_PROVIDER:-log}
+      PAYMENT_WALLET_PROVIDER: ${PAYMENT_WALLET_PROVIDER:-log}
+      PAYMENT_POS_PROVIDER: ${PAYMENT_POS_PROVIDER:-manual}
+      PAYMENT_UPI_FALLBACK_PROVIDER: ${PAYMENT_UPI_FALLBACK_PROVIDER:-}
+      PAYMENT_CARD_FALLBACK_PROVIDER: ${PAYMENT_CARD_FALLBACK_PROVIDER:-}
+      PAYMENT_MAX_ATTEMPTS: ${PAYMENT_MAX_ATTEMPTS:-5}
+      PAYMENT_RETRY_BASE: ${PAYMENT_RETRY_BASE:-30s}
+      PAYMENT_POLL_INTERVAL: ${PAYMENT_POLL_INTERVAL:-5s}
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_TOPIC_PAYMENT_DISPATCH: ${KAFKA_TOPIC_PAYMENT_DISPATCH:-ipd.payments.dispatch}
+      KAFKA_TOPIC_PAYMENT_RETRY: ${KAFKA_TOPIC_PAYMENT_RETRY:-ipd.payments.retry}
+      KAFKA_TOPIC_PAYMENT_DLQ: ${KAFKA_TOPIC_PAYMENT_DLQ:-ipd.payments.dlq}
+      KAFKA_PAYMENT_CONSUMER_GROUP: ${KAFKA_PAYMENT_CONSUMER_GROUP:-ipd-paymentd}
+      PAYMENT_KAFKA_START_OFFSET: ${PAYMENT_KAFKA_START_OFFSET:-latest}
+      PAYMENT_MESSAGE_TTL: ${PAYMENT_MESSAGE_TTL:-168h}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+
+  notifier:
+    build:
+      context: .
+      target: notifier
+    environment:
+      DATABASE_URL: postgres://ipd:ipd@postgres:5432/ipd?sslmode=disable
+      NOTIFY_EMAIL_PROVIDER: ${NOTIFY_EMAIL_PROVIDER:-log}
+      NOTIFY_SMS_PROVIDER: ${NOTIFY_SMS_PROVIDER:-log}
+      NOTIFY_PUSH_PROVIDER: ${NOTIFY_PUSH_PROVIDER:-log}
+      NOTIFY_MAX_ATTEMPTS: ${NOTIFY_MAX_ATTEMPTS:-5}
+      NOTIFY_ACK_TIMEOUT: ${NOTIFY_ACK_TIMEOUT:-24h}
+      NOTIFY_RETRY_BASE: ${NOTIFY_RETRY_BASE:-30s}
+      NOTIFY_POLL_INTERVAL: ${NOTIFY_POLL_INTERVAL:-5s}
+      NOTIFY_WEBHOOK_URL: ${NOTIFY_WEBHOOK_URL:-}
+      NOTIFY_WEBHOOK_SECRET: ${NOTIFY_WEBHOOK_SECRET:-}
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_TOPIC_NOTIFY_DISPATCH: ${KAFKA_TOPIC_NOTIFY_DISPATCH:-ipd.notifications.dispatch}
+      KAFKA_TOPIC_NOTIFY_RETRY: ${KAFKA_TOPIC_NOTIFY_RETRY:-ipd.notifications.retry}
+      KAFKA_TOPIC_NOTIFY_DLQ: ${KAFKA_TOPIC_NOTIFY_DLQ:-ipd.notifications.dlq}
+      KAFKA_NOTIFY_CONSUMER_GROUP: ${KAFKA_NOTIFY_CONSUMER_GROUP:-ipd-notifier}
+      NOTIFY_KAFKA_START_OFFSET: ${NOTIFY_KAFKA_START_OFFSET:-latest}
+      NOTIFY_MESSAGE_TTL: ${NOTIFY_MESSAGE_TTL:-168h}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+
+  auth:
+    build:
+      context: .
+      target: auth
+    ports:
+      - "8081:8081"
+    environment:
+      AUTH_DATABASE_URL: postgres://ipd_auth:ipd_auth@postgres:5432/ipd_auth?sslmode=disable
+      HTTP_ADDR: :8081
+      REDIS_ADDR: redis:6379
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_TOPIC_AUTH: ipd.auth.events
+      JWT_SIGNING_KEY: ${JWT_SIGNING_KEY:-dev-dev-dev-dev-dev-dev-dev-dev-dev-dev-dev-dev-32}
+      RATE_LIMIT_PER_IP_PER_MIN: ${RATE_LIMIT_PER_IP_PER_MIN:-120}
+      NEW_RELIC_LICENSE_KEY: ${NEW_RELIC_LICENSE_KEY:-}
+      NEW_RELIC_APP_NAME: ${NEW_RELIC_APP_NAME_AUTH:-${NEW_RELIC_APP_NAME:-}}
+      HTTP_ACCESS_LOG: ${HTTP_ACCESS_LOG:-1}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      kafka:
+        condition: service_started
+
+  redis:
+    image: redis:7-alpine
+    command:
+      - redis-server
+      - --maxmemory
+      - 256mb
+      - --maxmemory-policy
+      - allkeys-lru
+    ports:
+      - "6379:6379"
+
+  # Kafka protocol (Redpanda). Clients use KAFKA_BROKERS=kafka:9092; topics are auto-created.
+  kafka:
+    image: docker.redpanda.com/redpandadata/redpanda:v24.2.11
+    hostname: kafka
+    command:
+      - redpanda
+      - start
+      - --smp
+      - "1"
+      - --memory
+      - 768M
+      - --reserve-memory
+      - 0M
+      - --overprovisioned
+      - --node-id
+      - "0"
+      - --check=false
+      - --kafka-addr
+      - PLAINTEXT://0.0.0.0:9092
+      - --advertise-kafka-addr
+      - PLAINTEXT://kafka:9092
+    ports:
+      - "9092:9092"
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ipd
+      POSTGRES_PASSWORD: ipd
+      POSTGRES_DB: ipd
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ipd -d ipd"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+    volumes:
+      - ipd_pgdata:/var/lib/postgresql/data
+      # Init runs only on first data dir create. If ipd_auth password fails later, run: ./scripts/repair-ipd-auth-postgres.sh
+      - ./deploy/postgres/docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  ipd_pgdata:

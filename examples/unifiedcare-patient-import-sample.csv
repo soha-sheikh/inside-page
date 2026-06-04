@@ -1,0 +1,3 @@
+RegistrationType,RegistrationNo,EncodedDate,PatientName,MobileNo,DateofBirth,AgeDays,AgeMonth,AgeYear,Gender,CompanyName,CompanyType,DoctorName,DepartmentName,Specialisation,Address,AreaName,IdentityTypeID,IdentityNumber,CityName,StateName,CountryName,Localpin,EnteredBy,ShowAllDetails,EDD,LMP,ReferralTypeName,RefByName
+New Registration,UC-IMPORT-900001,07/05/2026,Ananya Rao,9845012345,14/03/1992,0,0,34,Female,SELF,SELF PAID,,,,MG Road,,Aadhaar,412356789012,Bengaluru,KARNATAKA,INDIA,560001,FrontDesk,1,,,Walk-in,
+New Registration,UC-IMPORT-900002,07/05/2026,Mohammed Faizal Khan,9876512340,22/11/2018,0,0,8,Male,SELF,SELF PAID,,,,Indiranagar,,Birth Certificate,KN118832011944521,Bengaluru,KARNATAKA,INDIA,560038,FrontDesk,1,,,Referral,

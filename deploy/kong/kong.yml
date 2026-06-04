@@ -1,0 +1,61 @@
+_format_version: "3.0"
+
+# Kong OSS (DB-less) routes traffic to atomic services. Tune rate limits per environment.
+services:
+  - name: auth
+    url: http://auth:8081
+    routes:
+      - name: auth-api
+        paths:
+          - /v1/auth
+        # OSS declarative config has no route `priority` field (Kong rejects it). Traditional router
+        # matches the longest path prefix, so /v1/auth wins over platform /v1 for /v1/auth/*.
+        # Default strip_path=true would turn /v1/auth/login into /login upstream; Gin expects full paths.
+        strip_path: false
+        protocols:
+          - http
+
+  - name: platform
+    url: http://api:8080
+    routes:
+      # Any future platform route under /v1/... (except /v1/auth/*) is reachable on :8000 without editing Kong.
+      - name: platform-v1
+        paths:
+          - /v1
+        strip_path: false
+        protocols:
+          - http
+      - name: platform-health
+        paths:
+          - /healthz
+        strip_path: false
+        protocols:
+          - http
+      - name: platform-swagger
+        paths:
+          - /swagger
+        strip_path: false
+        protocols:
+          - http
+
+plugins:
+  # When clients send X-Request-Id (retry-safe) but not Idempotency-Key, mirror it upstream so services see one canonical header.
+  - name: pre-function
+    config:
+      access:
+        - |
+          local m = kong.request.get_method()
+          if m == "GET" or m == "HEAD" or m == "OPTIONS" then return end
+          local rid = kong.request.get_header("x-request-id")
+          if rid and rid ~= "" then
+            local ik = kong.request.get_header("idempotency-key")
+            if not ik or ik == "" then
+              kong.service.request.set_header("Idempotency-Key", rid)
+            end
+          end
+  # Local/stress: raise minute/second so k6 can hammer :8000. Tighten for real deployments.
+  - name: rate-limiting
+    config:
+      minute: 1000000
+      second: 20000
+      policy: local

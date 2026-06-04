@@ -1,0 +1,31 @@
+# Local hooks: install once with `make hooks-install`.
+# Uses repo-root `go fmt` / `go vet` (avoids dnephin hook failing with "no Go files" on doc-only commits).
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+        args: [--maxkb=2048]
+
+  - repo: local
+    hooks:
+      - id: go-fmt
+        name: go fmt (staged .go files)
+        entry: bash -c 'root="$(git rev-parse --show-toplevel)"; cd "$root"; files=$(git diff --cached --name-only --diff-filter=ACM | grep "\.go$" || true); if [ -z "$files" ]; then exit 0; fi; bad=$(gofmt -l $files); if [ -n "$bad" ]; then echo "gofmt:"; echo "$bad"; exit 1; fi'
+        language: system
+        pass_filenames: false
+      - id: go-vet
+        name: go vet
+        entry: bash -c 'cd "$(git rev-parse --show-toplevel)" && go vet ./...'
+        language: system
+        pass_filenames: false
+      - id: go-test-short
+        name: go test (short)
+        entry: bash -c 'cd "$(git rev-parse --show-toplevel)" && go test ./... -short -count=1'
+        language: system
+        pass_filenames: false
+        stages: [pre-push]

@@ -1,0 +1,3 @@
+RegistrationType,RegistrationNo,EncodedDate,PatientName,MobileNo,DateofBirth,AgeDays,AgeMonth,AgeYear,Gender,CompanyName,CompanyType,DoctorName,DepartmentName,Specialisation,Address,AreaName,IdentityTypeID,IdentityNumber,CityName,StateName,CountryName,Localpin,EnteredBy,ShowAllDetails,EDD,LMP,ReferralTypeName,RefByName
+New Registration,900000001,01/07/2025,Mrs. SAMPLE ONE,9876543210,19/05/1989,0,0,36,Female,SELF,SELF PAID,,,,"#1 Test Road",,Adhar Card,9.01E+11,BANGALORE,KARNATAKA,INDIA,560077,Test,1,,,Self,
+New Registration,900000002,02/07/2025,Master SAMPLE TWO,9123456789,01/07/2023,0,0,2,Male,SELF,SELF PAID,,,,Sample Addr,,Adhar Card,9123456789,BANGALORE,KARNATAKA,INDIA,560043,Test,1,,,Self,

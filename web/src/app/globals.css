@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light-only clinical UI: white surfaces + soft blue sidebar + indigo accent */
+:root {
+  --surface: #f4f5fa;
+  --sidebar: #e9edf7;
+  --surface-elevated: #ffffff;
+  --ink: #1a1d26;
+  --muted: #6b7280;
+  --line: #dfe4ef;
+  --accent: #5a58f2;
+  --accent-hover: #4846d9;
+  --accent-soft: rgba(90, 88, 242, 0.1);
+  --accent-glow: rgba(90, 88, 242, 0.12);
+  --blue-muted: #c5cee0;
+  --success: #22c55e;
+  --success-soft: #dcfce7;
+  --success-text: #166534;
+  --radius-lg: 12px;
+  --shadow-panel: 0 4px 12px rgba(90, 88, 242, 0.06);
+  --shadow-card: 0 1px 3px rgba(26, 29, 38, 0.06);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  @apply antialiased;
+  color: var(--ink);
+  background: var(--surface);
+  background-image: radial-gradient(
+    ellipse 90% 55% at 100% -15%,
+    var(--accent-glow),
+    transparent 50%
+  );
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+@layer components {
+  .link-accent {
+    @apply font-medium text-[var(--accent)] underline-offset-2 transition hover:text-[var(--accent-hover)] hover:underline;
+  }
+
+  .surface-highlight {
+    @apply rounded-xl border bg-[var(--accent-soft)] px-3 py-2.5 text-sm text-[var(--ink)];
+    border-color: color-mix(in srgb, var(--accent) 18%, var(--line));
+  }
+
+  .badge-live {
+    @apply inline-flex rounded-full border bg-[var(--accent-soft)] px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wide text-[var(--accent)];
+    border-color: color-mix(in srgb, var(--accent) 22%, var(--line));
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-[var(--line)] bg-white px-3 py-2.5 text-sm text-[var(--ink)] shadow-[var(--shadow-card)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2;
+  }
+
+  .input-field:focus {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    --tw-ring-color: color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+
+  .pill-tab {
+    @apply rounded-full px-3 py-1.5 text-xs font-medium transition;
+  }
+
+  .pill-tab-active {
+    @apply bg-[var(--accent)] text-white shadow-sm;
+  }
+
+  .pill-tab-inactive {
+    @apply border border-[var(--line)] bg-white text-[var(--muted)] hover:border-[var(--blue-muted)] hover:text-[var(--ink)];
+  }
+}

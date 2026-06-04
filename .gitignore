@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
@@ -39,3 +40,29 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+=======
+/bin/
+/dist/
+# Secrets and local overrides (examples stay tracked)
+.env
+.env.local
+web/.env.local
+!.env.example
+!web/.env.local.example
+node_modules/
+web/.next/
+*.exe
+*.log
+.DS_Store
+coverage.out
+coverage_full.out
+coverage_short.out
+.coverage*
+.coverage*.out
+.modcache/
+scripts/stress-k6-seed.generated.json
+tmp/
+*.pdf
+*.zip
+STRESS_LEVEL=*
+>>>>>>> 02d3358c86cce291cc54d4ed26a15b18facae41f

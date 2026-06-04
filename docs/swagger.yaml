@@ -1,0 +1,1330 @@
+basePath: /
+definitions:
+  authsvc.AuthErrorResponse:
+    properties:
+      error:
+        example: invalid_credentials
+        type: string
+    type: object
+  authsvc.AuthLoginRequest:
+    properties:
+      email:
+        example: you@example.com
+        type: string
+      password:
+        example: longpassword1
+        type: string
+    type: object
+  authsvc.AuthLogoutRequest:
+    properties:
+      refresh_token:
+        example: opaque-refresh-token
+        type: string
+    type: object
+  authsvc.AuthRefreshRequest:
+    properties:
+      refresh_token:
+        example: opaque-refresh-token
+        type: string
+    required:
+    - refresh_token
+    type: object
+  authsvc.AuthRegisterRequest:
+    properties:
+      email:
+        example: you@example.com
+        type: string
+      password:
+        example: longpassword1
+        type: string
+    type: object
+  authsvc.AuthTokenResponse:
+    properties:
+      access_token:
+        type: string
+      expires_in:
+        example: 900
+        type: integer
+      refresh_expires_in:
+        example: 2592000
+        type: integer
+      refresh_token:
+        type: string
+      token_type:
+        example: Bearer
+        type: string
+    type: object
+  authsvc.AuthUpdateUserRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  authsvc.AuthUserListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/authsvc.AuthUserPublic'
+        type: array
+      limit:
+        type: integer
+      next_cursor:
+        type: string
+    type: object
+  authsvc.AuthUserPublic:
+    properties:
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      role:
+        enum:
+        - user
+        - admin
+        - staff
+        - billing
+        - lab
+        example: user
+        type: string
+      updated_at:
+        type: string
+    type: object
+  authsvc.GDPRConfirmBody:
+    properties:
+      confirm:
+        type: string
+    required:
+    - confirm
+    type: object
+  authsvc.PurgeConfirmBody:
+    properties:
+      confirm:
+        type: string
+    required:
+    - confirm
+    type: object
+  httpapi.AnonymizePatientRequestBody:
+    properties:
+      confirm:
+        type: string
+    required:
+    - confirm
+    type: object
+  httpapi.CreateChainRequestBody:
+    properties:
+      name:
+        type: string
+      slug:
+        type: string
+    required:
+    - name
+    - slug
+    type: object
+  httpapi.CreateHospitalRequestBody:
+    properties:
+      code:
+        type: string
+      name:
+        type: string
+    required:
+    - code
+    - name
+    type: object
+  httpapi.CreateOrgUnitRequestBody:
+    properties:
+      name:
+        type: string
+      path:
+        type: string
+    required:
+    - name
+    - path
+    type: object
+  httpapi.CreateServiceCatalogRequestBody:
+    properties:
+      code:
+        type: string
+      name:
+        type: string
+      unit_price_cents:
+        type: integer
+    required:
+    - code
+    - name
+    - unit_price_cents
+    type: object
+  httpapi.ErrorResponse:
+    properties:
+      error:
+        example: unknown tenant
+        type: string
+    type: object
+  httpapi.HealthzResponse:
+    properties:
+      status:
+        example: ok
+        type: string
+    type: object
+  httpapi.PatchPatientAuthUserRequestBody:
+    properties:
+      auth_user_id:
+        type: string
+    required:
+    - auth_user_id
+    type: object
+  httpapi.PurgePatientRequestBody:
+    properties:
+      confirm:
+        type: string
+    required:
+    - confirm
+    type: object
+  httpapi.TenantContextResponse:
+    properties:
+      name:
+        example: UnifiedCare Hospitals — Demo Workspace
+        type: string
+      tenant_id:
+        example: 22222222-2222-2222-2222-222222222222
+        type: string
+      tenant_slug:
+        example: demo
+        type: string
+    type: object
+  httpapi.walkInRequest:
+    properties:
+      address_line:
+        type: string
+      area_name:
+        type: string
+      auth_user_id:
+        type: string
+      city_name:
+        type: string
+      country_name:
+        type: string
+      date_of_birth:
+        type: string
+      display_name:
+        type: string
+      external_registration_no:
+        type: string
+      gender:
+        type: string
+      identity_number:
+        type: string
+      identity_type:
+        type: string
+      phone:
+        type: string
+      pincode:
+        type: string
+      registration_type:
+        type: string
+      state_name:
+        type: string
+    required:
+    - display_name
+    type: object
+  store.Hospital:
+    properties:
+      chain_id:
+        type: string
+      code:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+    type: object
+  store.HospitalChain:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      slug:
+        type: string
+      tenant_id:
+        type: string
+    type: object
+  store.ImportBatchResult:
+    properties:
+      batch_id:
+        type: string
+      error_messages:
+        items:
+          type: string
+        type: array
+      parse_errors:
+        type: integer
+      row_failed:
+        type: integer
+      row_inserted:
+        type: integer
+      row_skipped:
+        type: integer
+      row_total:
+        type: integer
+    type: object
+  store.ImportBatchStatus:
+    properties:
+      completed_at:
+        type: string
+      created_at:
+        type: string
+      error_summary:
+        type: string
+      id:
+        type: string
+      parse_errors:
+        type: integer
+      row_failed:
+        type: integer
+      row_inserted:
+        type: integer
+      row_skipped:
+        type: integer
+      row_total:
+        type: integer
+      started_at:
+        type: string
+      status:
+        type: string
+    type: object
+  store.OrgUnit:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      path:
+        type: string
+      tenant_id:
+        type: string
+    type: object
+  store.Patient:
+    properties:
+      auth_user_id:
+        type: string
+      chain_id:
+        type: string
+      city_name:
+        type: string
+      country_name:
+        type: string
+      created_at:
+        type: string
+      date_of_birth:
+        type: string
+      display_name:
+        type: string
+      external_registration_no:
+        type: string
+      gender:
+        type: string
+      hospital_id:
+        type: string
+      id:
+        type: string
+      phone_norm:
+        type: string
+      pincode:
+        type: string
+      source:
+        type: string
+      state_name:
+        type: string
+    type: object
+  store.ServiceCatalogItem:
+    properties:
+      active:
+        type: boolean
+      code:
+        type: string
+      hospital_id:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      tenant_id:
+        type: string
+      unit_price_cents:
+        type: integer
+    type: object
+host: localhost:8000
+info:
+  contact:
+    name: Platform Team
+  description: 'Unified OpenAPI for local experimentation: **platform** routes (tenant,
+    health, swagger assets) and **auth** CRUD (register, login, me, list/get users,
+    update, soft-delete). Use one base URL (e.g. Kong `http://localhost:8000`). Protected
+    auth routes need `Authorization: Bearer <JWT>`. For `GET /v1/tenant` send header
+    `X-Tenant-Slug: demo`. Mutating requests (POST/PATCH/DELETE, not multipart) accept
+    **`X-Request-Id`** or **`X-Correlation-Id`** as the idempotency token (or **`Idempotency-Key`**);
+    Kong copies `X-Request-Id` into `Idempotency-Key` when the latter is absent. Replays
+    return `X-Idempotent-Replayed: true`.'
+  license:
+    name: Proprietary
+  title: IPD API
+  version: "1.0"
+paths:
+  /healthz:
+    get:
+      description: Returns 200 when the process is up (no tenant required).
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/httpapi.HealthzResponse'
+      summary: Liveness check
+      tags:
+      - system
+  /v1/auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Validates email/password in the auth service and returns access
+        + refresh tokens. Implemented by the auth microservice; same path behind Kong.
+      parameters:
+      - description: Credentials
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/authsvc.AuthLoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/authsvc.AuthTokenResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+      summary: Login
+      tags:
+      - auth
+  /v1/auth/logout:
+    post:
+      consumes:
+      - application/json
+      description: Invalidates refresh token(s). Send Authorization Bearer access
+        JWT to revoke every refresh session for that user, or send JSON refresh_token
+        to revoke only that session. Access JWTs remain valid until they expire.
+      parameters:
+      - description: Bearer access JWT — revokes all refresh sessions for the token
+          subject
+        in: header
+        name: Authorization
+        type: string
+      - description: 'Use when not sending Bearer: revoke only this refresh token'
+        in: body
+        name: body
+        schema:
+          $ref: '#/definitions/authsvc.AuthLogoutRequest'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: sessions revoked
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+      summary: Logout
+      tags:
+      - auth
+  /v1/auth/me:
+    get:
+      description: 'Returns the user row for the JWT subject. Requires `Authorization:
+        Bearer <token>`.'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/authsvc.AuthUserPublic'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Current user
+      tags:
+      - auth
+  /v1/auth/me/gdpr-erasure:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Must send {\
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/authsvc.GDPRConfirmBody'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      summary: GDPR self-erasure
+      tags:
+      - auth
+  /v1/auth/refresh:
+    post:
+      consumes:
+      - application/json
+      description: Exchanges a valid refresh token for new access and refresh tokens
+        (refresh rotation).
+      parameters:
+      - description: Refresh token
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/authsvc.AuthRefreshRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/authsvc.AuthTokenResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+      summary: Refresh access token
+      tags:
+      - auth
+  /v1/auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Creates a user in the auth service and returns a JWT access token.
+        Implemented by the auth microservice; same path behind Kong.
+      parameters:
+      - description: Credentials
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/authsvc.AuthRegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: access_token, refresh_token (rotation on refresh), expirations
+            in seconds
+          schema:
+            $ref: '#/definitions/authsvc.AuthTokenResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+      summary: Register user
+      tags:
+      - auth
+  /v1/auth/users:
+    get:
+      description: Newest-first keyset pagination using `cursor` from the previous
+        response's `next_cursor`. Omit `cursor` for the first page. No full-table
+        count.
+      parameters:
+      - default: 20
+        description: Page size (default 20, max 100)
+        in: query
+        name: limit
+        type: integer
+      - description: Opaque `next_cursor` from previous page
+        in: query
+        name: cursor
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/authsvc.AuthUserListResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List users (cursor pagination)
+      tags:
+      - auth
+  /v1/auth/users/{id}:
+    delete:
+      description: Sets deleted_at; the user can no longer log in. Requires Bearer
+        JWT.
+      parameters:
+      - description: User UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete user (soft)
+      tags:
+      - auth
+    get:
+      parameters:
+      - description: User UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/authsvc.AuthUserPublic'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get user by ID
+      tags:
+      - auth
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: User UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Fields to change
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/authsvc.AuthUpdateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/authsvc.AuthUserPublic'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/authsvc.AuthErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update user
+      tags:
+      - auth
+  /v1/auth/users/{id}/purge:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: User UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Must send {\
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/authsvc.PurgeConfirmBody'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      summary: Admin hard-delete user
+      tags:
+      - auth
+  /v1/chains:
+    get:
+      parameters:
+      - description: Tenant slug
+        in: header
+        name: X-Tenant-Slug
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/store.HospitalChain'
+            type: array
+      summary: List hospital chains
+      tags:
+      - hospital
+    post:
+      consumes:
+      - application/json
+      description: Creates a hospital chain (corporate group) under the current tenant.
+      parameters:
+      - description: Tenant slug
+        in: header
+        name: X-Tenant-Slug
+        required: true
+        type: string
+      - description: Chain
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi.CreateChainRequestBody'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Create hospital chain
+      tags:
+      - hospital
+  /v1/chains/{chain_id}/hospitals:
+    get:
+      parameters:
+      - description: Tenant slug
+        in: header
+        name: X-Tenant-Slug
+        required: true
+        type: string
+      - description: Chain UUID
+        in: path
+        name: chain_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/store.Hospital'
+            type: array
+      summary: List hospitals in a chain
+      tags:
+      - hospital
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Tenant slug
+        in: header
+        name: X-Tenant-Slug
+        required: true
+        type: string
+      - description: Chain UUID
+        in: path
+        name: chain_id
+        required: true
+        type: string
+      - description: Hospital
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi.CreateHospitalRequestBody'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/store.Hospital'
+      summary: Create hospital
+      tags:
+      - hospital
+  /v1/hospitals/{hospital_id}:
+    get:
+      parameters:
+      - description: Tenant slug
+        in: header
+        name: X-Tenant-Slug
+        required: true
+        type: string
+      - description: Hospital UUID
+        in: path
+        name: hospital_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get hospital
+      tags:
+      - hospital
+  /v1/hospitals/{hospital_id}/patients:
+    get:
+      parameters:
+      - description: Tenant slug
+        in: header
+        name: X-Tenant-Slug
+        required: true
+        type: string
+      - description: Hospital UUID
+        in: path
+        name: hospital_id
+        required: true
+        type: string
+      - description: Page size (max 500, default 50)
+        in: query
+        name: limit
+        type: integer
+      - description: Offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/store.Patient'
+            type: array
+      summary: List patients at hospital
+      tags:
+      - patient
+  /v1/hospitals/{hospital_id}/patients/{patient_id}:
+    delete:
+      parameters:
+      - description: Tenant slug
+        in: header
+        name: X-Tenant-Slug
+        required: true
+        type: string
+      - description: Hospital UUID
+        in: path
+        name: hospital_id
+        required: true
+        type: string
+      - description: Patient UUID
+        in: path
+        name: patient_id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+      summary: Soft-delete patient (admin or linked user when JWT enforced)
+      tags:
+      - patient
+    get:
+      parameters:
+      - description: Tenant slug
+        in: header
+        name: X-Tenant-Slug
+        required: true
+        type: string
+      - description: Hospital UUID
+        in: path
+        name: hospital_id
+        required: true
+        type: string
+      - description: Patient UUID
+        in: path
+        name: patient_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/store.Patient'
+      summary: Get one patient (admin or linked auth user when JWT enforced)
+      tags:
+      - patient
+  /v1/hospitals/{hospital_id}/patients/{patient_id}/auth-user:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Tenant slug
+        in: header
+        name: X-Tenant-Slug
+        required: true
+        type: string
+      - description: Hospital UUID
+        in: path
+        name: hospital_id
+        required: true
+        type: string
+      - description: Patient UUID
+        in: path
+        name: patient_id
+        required: true
+        type: string
+      - description: Auth user UUID
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi.PatchPatientAuthUserRequestBody'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+      summary: Link patient to auth user id (platform admin only when JWT enforced)
+      tags:
+      - patient
+  /v1/hospitals/{hospital_id}/patients/{patient_id}/gdpr-anonymize:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Tenant slug
+        in: header
+        name: X-Tenant-Slug
+        required: true
+        type: string
+      - description: Hospital UUID
+        in: path
+        name: hospital_id
+        required: true
+        type: string
+      - description: Patient UUID
+        in: path
+        name: patient_id
+        required: true
+        type: string
+      - description: Confirm
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi.AnonymizePatientRequestBody'
+      responses:
+        "204":
+          description: No Content
+      summary: Anonymize patient demographics (admin or linked user when JWT enforced)
+      tags:
+      - patient
+  /v1/hospitals/{hospital_id}/patients/{patient_id}/purge:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Tenant slug
+        in: header
+        name: X-Tenant-Slug
+        required: true
+        type: string
+      - description: Hospital UUID
+        in: path
+        name: hospital_id
+        required: true
+        type: string
+      - description: Patient UUID
+        in: path
+        name: patient_id
+        required: true
+        type: string
+      - description: Confirm purge
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi.PurgePatientRequestBody'
+      responses:
+        "204":
+          description: No Content
+      summary: Hard-delete patient row (platform admin only when JWT enforced)
+      tags:
+      - patient
+  /v1/hospitals/{hospital_id}/patients/import-csv:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Multipart upload of EMR export CSV (same columns as typical Patient
+        Data sheet).
+      parameters:
+      - description: Tenant slug
+        in: header
+        name: X-Tenant-Slug
+        required: true
+        type: string
+      - description: Hospital UUID
+        in: path
+        name: hospital_id
+        required: true
+        type: string
+      - description: CSV file
+        in: formData
+        name: file
+        required: true
+        type: file
+      - description: Set to 1 for async import (202 + batch_id; poll GET /v1/import-batches/{id})
+        in: formData
+        name: async
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/store.ImportBatchResult'
+        "202":
+          description: async_accepted
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Bulk patient import (EMR CSV)
+      tags:
+      - patient
+  /v1/hospitals/{hospital_id}/patients/register:
+    post:
+      consumes:
+      - application/json
+      description: Real-time single patient registration at a hospital (optional EMR/MRN
+        if already issued).
+      parameters:
+      - description: Tenant slug
+        in: header
+        name: X-Tenant-Slug
+        required: true
+        type: string
+      - description: Hospital UUID
+        in: path
+        name: hospital_id
+        required: true
+        type: string
+      - description: Patient
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi.walkInRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/store.Patient'
+      summary: Walk-in patient registration
+      tags:
+      - patient
+  /v1/hospitals/{hospital_id}/service-catalog:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Tenant slug
+        in: header
+        name: X-Tenant-Slug
+        required: true
+        type: string
+      - description: Hospital UUID
+        in: path
+        name: hospital_id
+        required: true
+        type: string
+      - description: Item
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi.CreateServiceCatalogRequestBody'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/store.ServiceCatalogItem'
+      summary: Add billable service to catalog (billing or admin when JWT on)
+      tags:
+      - billing
+  /v1/import-batches/{batch_id}:
+    get:
+      parameters:
+      - description: Tenant slug
+        in: header
+        name: X-Tenant-Slug
+        required: true
+        type: string
+      - description: Batch UUID
+        in: path
+        name: batch_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/store.ImportBatchStatus'
+      summary: Poll import batch status
+      tags:
+      - patient
+  /v1/org-units:
+    get:
+      parameters:
+      - description: Tenant slug
+        in: header
+        name: X-Tenant-Slug
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/store.OrgUnit'
+            type: array
+      summary: List org units
+      tags:
+      - org_unit
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Tenant slug
+        in: header
+        name: X-Tenant-Slug
+        required: true
+        type: string
+      - description: Org unit
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi.CreateOrgUnitRequestBody'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/store.OrgUnit'
+      summary: Create org unit (platform admin when JWT enforced)
+      tags:
+      - org_unit
+  /v1/org-units/{org_unit_id}:
+    delete:
+      parameters:
+      - description: Tenant slug
+        in: header
+        name: X-Tenant-Slug
+        required: true
+        type: string
+      - description: Org unit UUID
+        in: path
+        name: org_unit_id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+      summary: Soft-delete org unit (platform admin when JWT enforced)
+      tags:
+      - org_unit
+    get:
+      parameters:
+      - description: Tenant slug
+        in: header
+        name: X-Tenant-Slug
+        required: true
+        type: string
+      - description: Org unit UUID
+        in: path
+        name: org_unit_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/store.OrgUnit'
+      summary: Get org unit
+      tags:
+      - org_unit
+  /v1/tenant:
+    get:
+      description: Resolves X-Tenant-Slug to a tenant row and returns identifiers
+        (requires prior middleware resolution).
+      parameters:
+      - description: 'Tenant slug (try: demo)'
+        in: header
+        name: X-Tenant-Slug
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/httpapi.TenantContextResponse'
+        "400":
+          description: missing X-Tenant-Slug
+          schema:
+            $ref: '#/definitions/httpapi.ErrorResponse'
+        "404":
+          description: unknown tenant
+          schema:
+            $ref: '#/definitions/httpapi.ErrorResponse'
+        "500":
+          description: lookup or context error
+          schema:
+            $ref: '#/definitions/httpapi.ErrorResponse'
+      summary: Current tenant
+      tags:
+      - tenant
+schemes:
+- http
+- https
+securityDefinitions:
+  BearerAuth:
+    description: 'JWT from `POST /v1/auth/login` or `POST /v1/auth/register`. Format:
+      `Bearer <token>`'
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
+tags:
+- description: Identity service — users CRUD + JWT
+  name: auth
+- description: Platform tenant APIs
+  name: tenant
+- description: Liveness and diagnostics
+  name: system

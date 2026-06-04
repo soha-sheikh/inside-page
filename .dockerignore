@@ -1,0 +1,11 @@
+.git
+bin
+dist
+.env
+*.out
+coverage*.out
+.DS_Store
+.cursor
+web/node_modules
+web/.next
+tmp

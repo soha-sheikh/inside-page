@@ -1,0 +1,21 @@
+# IPD stack for local clusters. ConfigMaps reference files under this directory only.
+# Repo root: kubectl apply -k deploy
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: ipd
+
+resources:
+  - k8s/base
+
+configMapGenerator:
+  - name: kong-declarative
+    options:
+      disableNameSuffixHash: true
+    files:
+      - kong.yml=kong/kong.yml
+  - name: postgres-init-scripts
+    options:
+      disableNameSuffixHash: true
+    files:
+      - 02-auth.sh=postgres/docker-entrypoint-initdb.d/02-auth.sh

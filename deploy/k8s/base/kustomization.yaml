@@ -1,0 +1,20 @@
+# Sub-kustomization included from ../../kustomization.yaml (deploy root).
+# Do not run kubectl -k on this folder alone — ConfigMaps are built at deploy/.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: ipd
+
+resources:
+  - namespace.yaml
+  - secrets.yaml
+  - postgres-pvc.yaml
+  - postgres.yaml
+  - redis.yaml
+  - kafka.yaml
+  - api.yaml
+  - auth.yaml
+  - kong.yaml
+
+commonLabels:
+  app.kubernetes.io/part-of: ipd
